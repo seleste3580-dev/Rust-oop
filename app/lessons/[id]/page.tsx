@@ -27,7 +27,7 @@ export default async function LessonDetailPage({ params }: LessonDetailPageProps
   const difficultyInfo = DIFFICULTY_LEVELS[lesson.difficulty]
 
   // Find next and previous lessons
-  const currentIndex = lessons.findIndex((l) => l.id === params.id)
+  const currentIndex = lessons.findIndex((l) => l.id === id)
   const previousLesson = currentIndex > 0 ? lessons[currentIndex - 1] : null
   const nextLesson = currentIndex < lessons.length - 1 ? lessons[currentIndex + 1] : null
 
