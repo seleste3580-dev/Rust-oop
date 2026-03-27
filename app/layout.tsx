@@ -7,11 +7,11 @@ const _geist = Geist({ subsets: ["latin"] });
 const _geistMono = Geist_Mono({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: 'Seleste Technologies - Rust & Embedded Systems Education',
+  title: 'Rust OOP - Master Rust & Object-Oriented Programming',
   description: 'Master Rust programming, OOP patterns, and embedded systems development with comprehensive lessons, interactive code examples, and expert resources.',
   generator: 'v0.app',
-  keywords: 'Rust, OOP, Embedded Systems, Programming Education, Rust Tutorials',
-  authors: [{ name: 'Seleste Technologies' }],
+  keywords: 'Rust, OOP, Object-Oriented Programming, Embedded Systems, Programming Education, Rust Tutorials',
+  authors: [{ name: 'Rust OOP' }],
   icons: {
     icon: [
       {

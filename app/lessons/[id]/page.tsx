@@ -1,5 +1,3 @@
-'use client'
-
 import { Navbar } from '@/components/navbar'
 import { Footer } from '@/components/footer'
 import { CodeDisplay } from '@/components/code-display'
@@ -12,13 +10,14 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 interface LessonDetailPageProps {
-  params: {
+  params: Promise<{
     id: string
-  }
+  }>
 }
 
-export default function LessonDetailPage({ params }: LessonDetailPageProps) {
-  const lesson = lessons.find((l) => l.id === params.id)
+export default async function LessonDetailPage({ params }: LessonDetailPageProps) {
+  const { id } = await params
+  const lesson = lessons.find((l) => l.id === id)
 
   if (!lesson) {
     notFound()

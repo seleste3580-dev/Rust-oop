@@ -27,7 +27,7 @@ export function Navbar() {
               <Code2 className="w-5 h-5 text-primary" />
             </div>
             <Link href="/" className="text-xl font-bold text-foreground">
-              Seleste
+              Rust OOP
             </Link>
           </div>
 

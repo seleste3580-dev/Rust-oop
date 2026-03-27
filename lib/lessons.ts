@@ -291,4 +291,369 @@ export const lessons: Lesson[] = [
       },
     ],
   },
+
+  // Additional Rust Basics - Beginner
+  {
+    id: 'data-types',
+    title: 'Data Types and Collections',
+    description: 'Explore Rust\'s rich type system including scalars, strings, and collection types.',
+    topic: 'rust-basics',
+    difficulty: 'beginner',
+    duration: 55,
+    content: 'Rust provides a variety of data types to work with different kinds of data. Learn about integers, floats, booleans, characters, strings, vectors, and hashmaps. Understanding these types is essential for writing effective Rust code.',
+    codeExamples: [
+      {
+        id: 'scalar-types',
+        language: 'rust',
+        title: 'Scalar Types',
+        code: 'fn main() {\n    let x: i32 = 42;\n    let y: f64 = 3.14;\n    let is_rust_fun: bool = true;\n    let emoji: char = \'🦀\';\n    println!("x: {}, y: {}, fun: {}, emoji: {}", x, y, is_rust_fun, emoji);\n}',
+        description: 'Working with basic scalar types',
+      },
+      {
+        id: 'collections',
+        language: 'rust',
+        title: 'Collections: Vec and HashMap',
+        code: 'use std::collections::HashMap;\n\nfn main() {\n    let mut numbers = vec![1, 2, 3, 4, 5];\n    numbers.push(6);\n    \n    let mut map = HashMap::new();\n    map.insert("Rust", 90);\n    map.insert("OOP", 95);\n    println!("Rust score: {}", map.get("Rust").unwrap());\n}',
+        description: 'Using vectors and hashmaps',
+      },
+    ],
+  },
+
+  {
+    id: 'control-flow',
+    title: 'Control Flow and Loops',
+    description: 'Master if/else, match, and various loop constructs in Rust.',
+    topic: 'rust-basics',
+    difficulty: 'beginner',
+    duration: 40,
+    content: 'Control flow is how you specify which code executes depending on whether a condition is true. Rust provides if/else, match statements, and three loop types: loop, while, and for. Learn when to use each.',
+    codeExamples: [
+      {
+        id: 'if-else-match',
+        language: 'rust',
+        title: 'If/Else and Match',
+        code: 'fn main() {\n    let number = 5;\n    \n    if number > 0 {\n        println!("Positive");\n    } else if number < 0 {\n        println!("Negative");\n    } else {\n        println!("Zero");\n    }\n    \n    match number {\n        1..=5 => println!("1 to 5"),\n        6..=10 => println!("6 to 10"),\n        _ => println!("Other"),\n    }\n}',
+        description: 'Control flow structures',
+      },
+      {
+        id: 'loops',
+        language: 'rust',
+        title: 'Loop Types',
+        code: 'fn main() {\n    // Loop\n    let mut counter = 0;\n    loop {\n        counter += 1;\n        if counter == 3 { break; }\n    }\n    \n    // While\n    let mut n = 0;\n    while n < 5 { n += 1; }\n    \n    // For\n    for i in 0..5 { println!("{}", i); }\n}',
+        description: 'Using different loop types',
+      },
+    ],
+  },
+
+  {
+    id: 'functions',
+    title: 'Functions and Scope',
+    description: 'Learn to write reusable functions and understand variable scope.',
+    topic: 'rust-basics',
+    difficulty: 'beginner',
+    duration: 45,
+    content: 'Functions are the building blocks of Rust programs. Learn how to define functions with parameters, return values, and understand Rust\'s scoping rules. Functions can take ownership or borrow values.',
+    codeExamples: [
+      {
+        id: 'function-definition',
+        language: 'rust',
+        title: 'Functions with Parameters and Returns',
+        code: 'fn add(x: i32, y: i32) -> i32 {\n    x + y\n}\n\nfn greet(name: &str) -> String {\n    format!("Hello, {}!", name)\n}\n\nfn main() {\n    println!("{}", add(2, 3));\n    println!("{}", greet("Rust"));\n}',
+        description: 'Creating and calling functions',
+      },
+      {
+        id: 'function-expressions',
+        language: 'rust',
+        title: 'Expressions vs Statements',
+        code: 'fn main() {\n    let y = {\n        let x = 3;\n        x + 1  // Note: no semicolon! This is an expression\n    };\n    println!("y: {}", y);  // y is 4\n    \n    // With semicolon it\'s a statement\n    let z = {\n        let x = 3;\n        x + 1;  // This returns unit type ()\n    };\n}',
+        description: 'Understanding expressions and statements',
+      },
+    ],
+  },
+
+  {
+    id: 'borrowing-references',
+    title: 'Borrowing and References',
+    description: 'Master Rust\'s borrowing system and immutable/mutable references.',
+    topic: 'rust-basics',
+    difficulty: 'beginner',
+    duration: 50,
+    content: 'Borrowing allows you to use data without taking ownership. Learn the difference between immutable and mutable references, and understand Rust\'s borrowing rules that prevent data races.',
+    codeExamples: [
+      {
+        id: 'immutable-references',
+        language: 'rust',
+        title: 'Immutable References',
+        code: 'fn calculate_length(s: &String) -> usize {\n    s.len()  // s is borrowed, not owned\n}  // s goes out of scope here, but it doesn\'t own the data\n\nfn main() {\n    let s1 = String::from("hello");\n    let len = calculate_length(&s1);  // Pass reference\n    println!("Length of \'{}\'  is {}", s1, len);\n}',
+        description: 'Using immutable references',
+      },
+      {
+        id: 'mutable-references',
+        language: 'rust',
+        title: 'Mutable References',
+        code: 'fn change(s: &mut String) {\n    s.push_str(" world");\n}\n\nfn main() {\n    let mut s = String::from("hello");\n    change(&mut s);\n    println!("{}", s);  // Prints: hello world\n}',
+        description: 'Modifying borrowed data',
+      },
+    ],
+  },
+
+  // Additional OOP Patterns - Beginner/Intermediate
+  {
+    id: 'encapsulation',
+    title: 'Encapsulation in Rust',
+    description: 'Learn how to encapsulate data and behavior using modules and visibility.',
+    topic: 'oop-patterns',
+    difficulty: 'beginner',
+    duration: 50,
+    content: 'Encapsulation is about bundling data and methods together while hiding internal implementation details. Rust provides modules and pub keyword for controlling visibility. This lesson covers module organization and information hiding.',
+    codeExamples: [
+      {
+        id: 'modules-visibility',
+        language: 'rust',
+        title: 'Modules and Privacy',
+        code: 'mod food {\n    pub struct Appetizer {\n        pub name: String,\n    }\n    \n    struct SecretRecipe {\n        // Private - can\'t be accessed from outside\n        ingredients: Vec<String>,\n    }\n}\n\nfn main() {\n    let mut meal = food::Appetizer {\n        name: String::from("Salad"),\n    };\n    println!("{}", meal.name);\n}',
+        description: 'Module organization and visibility',
+      },
+      {
+        id: 'getter-setter',
+        language: 'rust',
+        title: 'Getters and Setters',
+        code: 'struct User {\n    name: String,\n    age: u32,\n}\n\nimpl User {\n    pub fn new(name: String, age: u32) -> User {\n        User { name, age }\n    }\n    \n    pub fn name(&self) -> &str { &self.name }\n    pub fn age(&self) -> u32 { self.age }\n    pub fn set_age(&mut self, age: u32) { self.age = age; }\n}',
+        description: 'Creating getter and setter methods',
+      },
+    ],
+  },
+
+  {
+    id: 'trait-implementation',
+    title: 'Advanced Trait Usage',
+    description: 'Master trait bounds, default implementations, and trait composition.',
+    topic: 'oop-patterns',
+    difficulty: 'intermediate',
+    duration: 60,
+    content: 'Traits are Rust\'s solution to code reuse and polymorphism. Learn about trait objects, trait bounds in generic functions, default implementations, and how to compose traits effectively.',
+    codeExamples: [
+      {
+        id: 'trait-bounds',
+        language: 'rust',
+        title: 'Trait Bounds with Generics',
+        code: 'use std::fmt::Display;\n\nfn print_it<T: Display>(val: T) {\n    println!("{}", val);\n}\n\nfn compare<T: PartialOrd>(a: T, b: T) -> T {\n    if a < b { a } else { b }\n}\n\nfn main() {\n    print_it(42);\n    print_it("Hello");\n}',
+        description: 'Using trait bounds with generic types',
+      },
+      {
+        id: 'default-trait-methods',
+        language: 'rust',
+        title: 'Default Trait Implementations',
+        code: 'trait Summary {\n    fn summarize(&self) -> String {\n        String::from("(Read more...)")\n    }\n}\n\nstruct Article {\n    title: String,\n}\n\nimpl Summary for Article {}\n\nfn main() {\n    let article = Article { title: "Rust".to_string() };\n    println!("{}", article.summarize());\n}',
+        description: 'Providing default trait method implementations',
+      },
+    ],
+  },
+
+  // Additional Embedded Systems
+  {
+    id: 'hal-abstractions',
+    title: 'Hardware Abstraction Layers',
+    description: 'Work with HALs to abstract hardware details and improve code portability.',
+    topic: 'embedded-systems',
+    difficulty: 'intermediate',
+    duration: 65,
+    content: 'Hardware Abstraction Layers (HALs) provide a high-level interface to microcontroller hardware. Learn how to use HALs from different chip manufacturers and write portable embedded code.',
+    codeExamples: [
+      {
+        id: 'stm32-hal',
+        language: 'rust',
+        title: 'STM32 HAL Example',
+        code: 'use stm32f4xx_hal::{\n    prelude::*,\n    gpio::{gpioc::PC13, Output, PushPull},\n};\n\nfn main() {\n    let cp = cortex_m::Peripherals::take().unwrap();\n    let dp = stm32f4::Peripherals::take().unwrap();\n    \n    let gpioc = dp.GPIOC.split();\n    let mut led = gpioc.pc13.into_push_pull_output();\n    \n    loop {\n        led.toggle().unwrap();\n    }\n}',
+        description: 'Using STM32 HAL for GPIO control',
+      },
+    ],
+  },
+
+  {
+    id: 'dma-interrupts',
+    title: 'DMA and Interrupt Handling',
+    description: 'Master Direct Memory Access and interrupt-driven programming.',
+    topic: 'embedded-systems',
+    difficulty: 'advanced',
+    duration: 80,
+    content: 'Direct Memory Access (DMA) and interrupts are critical for efficient embedded systems. Learn how to set up interrupt handlers, use DMA for efficient data transfers, and handle multiple interrupts safely.',
+    codeExamples: [
+      {
+        id: 'interrupt-handler',
+        language: 'rust',
+        title: 'Setting Up Interrupt Handler',
+        code: 'use cortex_m::interrupt;\nuse cortex_m_rt::entry;\n\nstatic COUNTER: atomic::AtomicU32 = atomic::AtomicU32::new(0);\n\n#[interrupt]\nfn UART1() {\n    COUNTER.fetch_add(1, Ordering::SeqCst);\n    // Clear interrupt flag\n}\n\n#[entry]\nfn main() -> ! {\n    interrupt::enable();\n    loop {}\n}',
+        description: 'Handling hardware interrupts',
+      },
+    ],
+  },
+
+  {
+    id: 'generic-programming',
+    title: 'Generic Programming',
+    description: 'Master Rust\'s generic type system for writing reusable code.',
+    topic: 'rust-basics',
+    difficulty: 'intermediate',
+    duration: 55,
+    content: 'Generics allow you to write code that works with many types. Learn about generic functions, generic structs, and how generics are compiled into monomorphic code for zero-cost abstraction.',
+    codeExamples: [
+      {
+        id: 'generic-function',
+        language: 'rust',
+        title: 'Generic Functions',
+        code: 'fn largest<T: PartialOrd + Copy>(list: &[T]) -> T {\n    let mut largest = list[0];\n    for &item in list.iter() {\n        if item > largest {\n            largest = item;\n        }\n    }\n    largest\n}\n\nfn main() {\n    println!("{}", largest(&[3, 7, 2, 9, 1]));\n    println!("{}", largest(&[3.14, 2.71, 1.41]));\n}',
+        description: 'Writing functions that work with multiple types',
+      },
+      {
+        id: 'generic-struct',
+        language: 'rust',
+        title: 'Generic Structs',
+        code: 'struct Point<T> {\n    x: T,\n    y: T,\n}\n\nimpl<T> Point<T> {\n    fn x(&self) -> &T { &self.x }\n}\n\nfn main() {\n    let p1 = Point { x: 5, y: 10 };\n    let p2 = Point { x: 1.0, y: 4.0 };\n    println!("{}", p1.x());\n}',
+        description: 'Creating generic struct types',
+      },
+    ],
+  },
+
+  {
+    id: 'iterator-patterns',
+    title: 'Iterators and Functional Programming',
+    description: 'Write expressive code using Rust\'s iterator adapters and combinators.',
+    topic: 'rust-basics',
+    difficulty: 'intermediate',
+    duration: 60,
+    content: 'Iterators are a key Rust pattern. Learn about iterator adapters (map, filter, fold), lazy evaluation, and how to write functional-style code. Iterators are zero-cost abstractions.',
+    codeExamples: [
+      {
+        id: 'iterator-methods',
+        language: 'rust',
+        title: 'Iterator Adapters',
+        code: 'fn main() {\n    let v = vec![1, 2, 3, 4, 5];\n    \n    // Using iterators\n    let doubled: Vec<i32> = v.iter().map(|x| x * 2).collect();\n    println!("{:?}", doubled);\n    \n    let sum: i32 = v.iter().filter(|&&x| x > 2).sum();\n    println!("Sum of > 2: {}", sum);\n}',
+        description: 'Using map, filter, and other adapters',
+      },
+      {
+        id: 'custom-iterator',
+        language: 'rust',
+        title: 'Implementing Iterator Trait',
+        code: 'struct Counter {\n    count: u32,\n}\n\nimpl Iterator for Counter {\n    type Item = u32;\n    fn next(&mut self) -> Option<Self::Item> {\n        if self.count < 5 {\n            self.count += 1;\n            Some(self.count)\n        } else {\n            None\n        }\n    }\n}',
+        description: 'Creating custom iterator implementations',
+      },
+    ],
+  },
+
+  {
+    id: 'polymorphism',
+    title: 'Polymorphism in Rust',
+    description: 'Explore static dispatch (generics) vs dynamic dispatch (trait objects).',
+    topic: 'oop-patterns',
+    difficulty: 'intermediate',
+    duration: 65,
+    content: 'Rust supports two forms of polymorphism: static dispatch through generics (monomorphization) and dynamic dispatch through trait objects. Learn when to use each approach and their trade-offs.',
+    codeExamples: [
+      {
+        id: 'static-dispatch',
+        language: 'rust',
+        title: 'Static Dispatch with Generics',
+        code: 'trait Animal {\n    fn sound(&self) -> &str;\n}\n\nstruct Dog;\nimpl Animal for Dog {\n    fn sound(&self) -> &str { "Woof" }\n}\n\nfn make_sound<T: Animal>(animal: &T) {\n    println!("{}", animal.sound());\n}\n\nfn main() {\n    let dog = Dog;\n    make_sound(&dog);\n}',
+        description: 'Zero-cost polymorphism with generics',
+      },
+      {
+        id: 'dynamic-dispatch',
+        language: 'rust',
+        title: 'Dynamic Dispatch with Trait Objects',
+        code: 'trait Animal {\n    fn sound(&self) -> &str;\n}\n\nstruct Dog;\nstruct Cat;\n\nimpl Animal for Dog {\n    fn sound(&self) -> &str { "Woof" }\n}\n\nimpl Animal for Cat {\n    fn sound(&self) -> &str { "Meow" }\n}\n\nfn main() {\n    let animals: Vec<Box<dyn Animal>> = vec![Box::new(Dog), Box::new(Cat)];\n    for animal in animals {\n        println!("{}", animal.sound());\n    }\n}',
+        description: 'Runtime polymorphism with trait objects',
+      },
+    ],
+  },
+
+  {
+    id: 'closures',
+    title: 'Closures and Function Pointers',
+    description: 'Master closures, their captures, and function pointer types.',
+    topic: 'rust-basics',
+    difficulty: 'intermediate',
+    duration: 55,
+    content: 'Closures are anonymous functions that can capture variables from their environment. Learn about Fn, FnMut, and FnOnce traits, closure captures, and when to use function pointers instead.',
+    codeExamples: [
+      {
+        id: 'closure-captures',
+        language: 'rust',
+        title: 'Closure Captures',
+        code: 'fn main() {\n    let x = 4;\n    \n    // Immutable borrow\n    let equal_to_x = |z| z == x;\n    \n    // Mutable borrow\n    let mut y = vec![1, 2, 3];\n    let mut push_y = || y.push(4);\n    push_y();\n    \n    // Takes ownership\n    let owns_x = move || println!("{}", x);\n}',
+        description: 'Understanding closure capture modes',
+      },
+      {
+        id: 'higher-order-functions',
+        language: 'rust',
+        title: 'Higher-Order Functions',
+        code: 'fn apply<F>(f: F, value: i32) -> i32\nwhere\n    F: Fn(i32) -> i32,\n{\n    f(value)\n}\n\nfn main() {\n    let result = apply(|x| x * 2, 5);\n    println!("Result: {}", result);\n}',
+        description: 'Functions that take function arguments',
+      },
+    ],
+  },
+
+  {
+    id: 'testing',
+    title: 'Testing in Rust',
+    description: 'Write unit tests, integration tests, and documentation tests.',
+    topic: 'rust-basics',
+    difficulty: 'intermediate',
+    duration: 50,
+    content: 'Rust has built-in testing infrastructure. Learn how to write unit tests with the test attribute, integration tests in separate files, and documentation tests in comments.',
+    codeExamples: [
+      {
+        id: 'unit-tests',
+        language: 'rust',
+        title: 'Unit Tests',
+        code: 'fn add(a: i32, b: i32) -> i32 {\n    a + b\n}\n\n#[cfg(test)]\nmod tests {\n    use super::*;\n    \n    #[test]\n    fn test_add() {\n        assert_eq!(add(2, 2), 4);\n    }\n    \n    #[test]\n    #[should_panic]\n    fn test_panic() {\n        panic!("Expected panic");\n    }\n}',
+        description: 'Writing unit tests',
+      },
+    ],
+  },
+
+  {
+    id: 'smart-pointers',
+    title: 'Smart Pointers',
+    description: 'Learn about Box, Rc, Arc, and other smart pointer types.',
+    topic: 'rust-basics',
+    difficulty: 'advanced',
+    duration: 70,
+    content: 'Smart pointers are data structures that act like pointers but provide additional metadata and capabilities. Learn about Box for heap allocation, Rc for reference counting, and Arc for atomic reference counting.',
+    codeExamples: [
+      {
+        id: 'box-type',
+        language: 'rust',
+        title: 'Using Box for Heap Allocation',
+        code: 'fn main() {\n    let b = Box::new(5);\n    println!("b = {}", b);\n    \n    let list = Box::new(vec![1, 2, 3]);\n    println!("{:?}", list);\n    \n    // Useful for recursive types\n    type List = Box<Option<(i32, List)>>;\n}',
+        description: 'Allocating values on the heap',
+      },
+      {
+        id: 'rc-refcount',
+        language: 'rust',
+        title: 'Reference Counting with Rc',
+        code: 'use std::rc::Rc;\n\nfn main() {\n    let a = Rc::new(5);\n    let b = Rc::clone(&a);\n    let c = Rc::clone(&a);\n    \n    println!("Strong count: {}", Rc::strong_count(&a));\n    \n    drop(b);\n    println!("After drop: {}", Rc::strong_count(&a));\n}',
+        description: 'Sharing ownership with Rc',
+      },
+    ],
+  },
+
+  {
+    id: 'memory-safety',
+    title: 'Memory Safety Guarantees',
+    description: 'Deep dive into how Rust prevents memory errors at compile time.',
+    topic: 'rust-basics',
+    difficulty: 'advanced',
+    duration: 75,
+    content: 'Rust\'s main selling point is memory safety without garbage collection. Learn how the type system, ownership rules, and borrow checker combine to prevent null pointers, buffer overflows, and data races.',
+    codeExamples: [
+      {
+        id: 'preventing-dangling-refs',
+        language: 'rust',
+        title: 'Dangling Reference Prevention',
+        code: 'fn main() {\n    // This won\'t compile!\n    // let r;\n    // {\n    //     let x = 5;\n    //     r = &x;  // Error: x doesn\'t live long enough\n    // }\n    // println!("{}", r);\n    \n    // Correct approach\n    let x = 5;\n    let r = &x;\n    println!("{}", r);\n}',
+        description: 'Compiler prevents dangling references',
+      },
+    ],
+  },
 ]

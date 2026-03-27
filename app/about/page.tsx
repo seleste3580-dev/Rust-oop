@@ -16,7 +16,7 @@ export default function AboutPage() {
         {/* Hero */}
         <section className="py-16 px-4 sm:px-6 lg:px-8 bg-card/30 border-b border-border">
           <div className="max-w-4xl mx-auto">
-            <h1 className="text-5xl font-bold text-foreground mb-6">About Seleste Technologies</h1>
+            <h1 className="text-5xl font-bold text-foreground mb-6">About Rust OOP</h1>
             <p className="text-xl text-muted-foreground leading-relaxed">
               We&apos;re dedicated to empowering developers to master Rust and build incredible embedded systems. Our mission is to make advanced programming education accessible, practical, and engaging.
             </p>
