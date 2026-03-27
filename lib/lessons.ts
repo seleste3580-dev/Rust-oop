@@ -656,4 +656,196 @@ export const lessons: Lesson[] = [
       },
     ],
   },
+
+  {
+    id: 'async-await',
+    title: 'Async/Await and Concurrency',
+    description: 'Master asynchronous programming with async/await and futures.',
+    topic: 'rust-basics',
+    difficulty: 'advanced',
+    duration: 80,
+    content: 'Rust provides powerful async/await syntax for writing concurrent code without callbacks. Learn about futures, async functions, await syntax, and how to handle multiple concurrent tasks efficiently.',
+    codeExamples: [
+      {
+        id: 'async-function',
+        language: 'rust',
+        title: 'Basic Async Function',
+        code: 'async fn fetch_data() -> String {\n    // Simulate async operation\n    "Data loaded".to_string()\n}\n\n#[tokio::main]\nasync fn main() {\n    let data = fetch_data().await;\n    println!("{}", data);\n}',
+        description: 'Writing async functions with await',
+      },
+      {
+        id: 'concurrent-tasks',
+        language: 'rust',
+        title: 'Running Concurrent Tasks',
+        code: 'use tokio::task;\n\n#[tokio::main]\nasync fn main() {\n    let t1 = task::spawn(async { 1 + 2 });\n    let t2 = task::spawn(async { 5 * 5 });\n    \n    let r1 = t1.await.unwrap();\n    let r2 = t2.await.unwrap();\n    \n    println!("Results: {}, {}", r1, r2);\n}',
+        description: 'Spawning and managing concurrent tasks',
+      },
+    ],
+  },
+
+  {
+    id: 'macros',
+    title: 'Declarative Macros',
+    description: 'Write reusable code with Rust macros and metaprogramming.',
+    topic: 'rust-basics',
+    difficulty: 'advanced',
+    duration: 70,
+    content: 'Macros are a powerful metaprogramming feature in Rust. Learn about declarative macros (macro_rules!), how to write domain-specific languages, and when to use macros versus generics.',
+    codeExamples: [
+      {
+        id: 'simple-macro',
+        language: 'rust',
+        title: 'Creating Simple Macros',
+        code: 'macro_rules! say_hello {\n    () => {\n        println!("Hello!");\n    };\n    ($name:expr) => {\n        println!("Hello, {}!", $name);\n    };\n}\n\nfn main() {\n    say_hello!();\n    say_hello!("Rust");\n}',
+        description: 'Writing basic declarative macros',
+      },
+    ],
+  },
+
+  {
+    id: 'lifetime-management',
+    title: 'Lifetime Management',
+    description: 'Master Rust lifetimes to prevent dangling references and manage memory.',
+    topic: 'rust-basics',
+    difficulty: 'advanced',
+    duration: 75,
+    content: 'Lifetimes are Rust\'s way of ensuring memory safety without garbage collection. Learn about lifetime annotations, lifetime elision, and how to write APIs with proper lifetime bounds.',
+    codeExamples: [
+      {
+        id: 'lifetime-annotations',
+        language: 'rust',
+        title: 'Lifetime Annotations',
+        code: 'fn longest<\'a>(x: &\'a str, y: &\'a str) -> &\'a str {\n    if x.len() > y.len() {\n        x\n    } else {\n        y\n    }\n}\n\nfn main() {\n    let s1 = "long string";\n    let s2 = "short";\n    let result = longest(s1, s2);\n    println!("{}", result);\n}',
+        description: 'Using lifetime annotations in functions',
+      },
+    ],
+  },
+
+  {
+    id: 'design-patterns',
+    title: 'Rust Design Patterns',
+    description: 'Learn common design patterns specific to Rust and systems programming.',
+    topic: 'oop-patterns',
+    difficulty: 'advanced',
+    duration: 90,
+    content: 'Design patterns provide solutions to common problems. Learn about Rust-specific patterns like RAII, interior mutability, builder pattern, type state pattern, and how they solve real-world problems.',
+    codeExamples: [
+      {
+        id: 'builder-pattern',
+        language: 'rust',
+        title: 'Builder Pattern',
+        code: 'struct Person {\n    name: String,\n    age: u32,\n    email: Option<String>,\n}\n\nstruct PersonBuilder {\n    name: String,\n    age: u32,\n    email: Option<String>,\n}\n\nimpl PersonBuilder {\n    fn new(name: String) -> Self {\n        PersonBuilder { name, age: 0, email: None }\n    }\n    \n    fn age(mut self, age: u32) -> Self {\n        self.age = age;\n        self\n    }\n    \n    fn email(mut self, email: String) -> Self {\n        self.email = Some(email);\n        self\n    }\n    \n    fn build(self) -> Person {\n        Person { name: self.name, age: self.age, email: self.email }\n    }\n}',
+        description: 'Implementing the builder pattern',
+      },
+      {
+        id: 'raii-pattern',
+        language: 'rust',
+        title: 'RAII Pattern',
+        code: 'struct Resource;\n\nimpl Resource {\n    fn new() -> Self {\n        println!("Resource acquired");\n        Resource\n    }\n}\n\nimpl Drop for Resource {\n    fn drop(&mut self) {\n        println!("Resource released");\n    }\n}\n\nfn main() {\n    let _r = Resource::new();\n    println!("Resource in use");\n}  // Resource automatically dropped here',
+        description: 'Resource Acquisition Is Initialization (RAII)',
+      },
+    ],
+  },
+
+  {
+    id: 'unsafe-rust',
+    title: 'Unsafe Rust',
+    description: 'When and how to use unsafe Rust for performance-critical code.',
+    topic: 'rust-basics',
+    difficulty: 'advanced',
+    duration: 85,
+    content: 'Sometimes safe Rust isn\'t enough for performance or hardware requirements. Learn when unsafe is needed, how to use unsafe blocks, raw pointers, and how to maintain safety invariants.',
+    codeExamples: [
+      {
+        id: 'raw-pointers',
+        language: 'rust',
+        title: 'Using Raw Pointers',
+        code: 'fn main() {\n    let mut x = 5;\n    let raw_ptr = &mut x as *mut i32;\n    \n    unsafe {\n        *raw_ptr += 1;\n        println!("Value: {}", *raw_ptr);\n    }\n    \n    println!("x is now: {}", x);\n}',
+        description: 'Working with raw pointers safely',
+      },
+    ],
+  },
+
+  {
+    id: 'web-frameworks',
+    title: 'Web Frameworks: Actix-web',
+    description: 'Build fast web applications with Actix-web framework.',
+    topic: 'embedded-systems',
+    difficulty: 'intermediate',
+    duration: 70,
+    content: 'Actix-web is a high-performance async web framework. Learn about routing, handlers, middleware, extractors, and how to build RESTful APIs.',
+    codeExamples: [
+      {
+        id: 'actix-setup',
+        language: 'rust',
+        title: 'Basic Actix-web Server',
+        code: 'use actix_web::{web, App, HttpServer, HttpResponse};\n\nasync fn hello() -> HttpResponse {\n    HttpResponse::Ok().body("Hello, World!")\n}\n\n#[actix_web::main]\nasync fn main() -> std::io::Result<()> {\n    HttpServer::new(|| {\n        App::new()\n            .route("/", web::get().to(hello))\n    })\n    .bind("127.0.0.1:8080")?\n    .run()\n    .await\n}',
+        description: 'Creating a simple web server',
+      },
+    ],
+  },
+
+  {
+    id: 'parallel-programming',
+    title: 'Parallel Programming',
+    description: 'Use threads and channels for parallel computation.',
+    topic: 'rust-basics',
+    difficulty: 'intermediate',
+    duration: 65,
+    content: 'Rust makes it easy to write correct concurrent and parallel code. Learn about threads, message passing with channels, thread safety guarantees, and the Send and Sync traits.',
+    codeExamples: [
+      {
+        id: 'threading',
+        language: 'rust',
+        title: 'Thread Spawning',
+        code: 'use std::thread;\nuse std::time::Duration;\n\nfn main() {\n    let handles: Vec<_> = (0..5).map(|i| {\n        thread::spawn(move || {\n            println!("Thread {}", i);\n            thread::sleep(Duration::from_millis(100));\n        })\n    }).collect();\n    \n    for handle in handles {\n        handle.join().unwrap();\n    }\n}',
+        description: 'Spawning and managing threads',
+      },
+      {
+        id: 'channels',
+        language: 'rust',
+        title: 'Message Passing with Channels',
+        code: 'use std::sync::mpsc;\nuse std::thread;\n\nfn main() {\n    let (tx, rx) = mpsc::channel();\n    \n    thread::spawn(move || {\n        tx.send(42).unwrap();\n    });\n    \n    let received = rx.recv().unwrap();\n    println!("Received: {}", received);\n}',
+        description: 'Using channels for inter-thread communication',
+      },
+    ],
+  },
+
+  {
+    id: 'error-handling-advanced',
+    title: 'Advanced Error Handling',
+    description: 'Master error handling patterns and custom error types.',
+    topic: 'rust-basics',
+    difficulty: 'intermediate',
+    duration: 60,
+    content: 'Effective error handling is crucial for production code. Learn about custom error types, error propagation, the anyhow and thiserror crates, and best practices.',
+    codeExamples: [
+      {
+        id: 'custom-errors',
+        language: 'rust',
+        title: 'Custom Error Types',
+        code: 'use std::fmt;\n\n#[derive(Debug)]\nenum MyError {\n    NotFound,\n    InvalidInput(String),\n}\n\nimpl fmt::Display for MyError {\n    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {\n        match self {\n            MyError::NotFound => write!(f, "Not found"),\n            MyError::InvalidInput(msg) => write!(f, "Invalid: {}", msg),\n        }\n    }\n}\n\nimpl std::error::Error for MyError {}',
+        description: 'Creating custom error types',
+      },
+    ],
+  },
+
+  {
+    id: 'performance-optimization',
+    title: 'Performance Optimization',
+    description: 'Optimize Rust code for speed and memory efficiency.',
+    topic: 'rust-basics',
+    difficulty: 'advanced',
+    duration: 75,
+    content: 'Rust is fast by default, but you can make it even faster. Learn about profiling tools, optimization techniques, SIMD, and avoiding common performance pitfalls.',
+    codeExamples: [
+      {
+        id: 'optimization-tips',
+        language: 'rust',
+        title: 'Performance Tips',
+        code: '// Use references to avoid copying\nfn process(v: &[u32]) -> u32 {\n    v.iter().sum()\n}\n\n// Use iterators instead of loops\nlet doubled: Vec<_> = (0..1000).map(|x| x * 2).collect();\n\n// Avoid unnecessary allocations\nlet mut vec = Vec::with_capacity(100);\nfor i in 0..100 {\n    vec.push(i);\n}',
+        description: 'Rust performance best practices',
+      },
+    ],
+  },
 ]
